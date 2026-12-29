@@ -153,13 +153,11 @@ button { font:inherit; cursor:pointer; }
   width:88px;
   height:88px;
   border-radius:50%;
-  border:3px double #e8c982;
-  background:radial-gradient(circle at 35% 30%,#bd4653,#801326 75%);
-  box-shadow:0 5px 15px #0008,inset 0 0 0 5px #9e3444;
+  background:transparent;
+  border:none;
+  box-shadow:0 5px 15px #0008;
   display:grid;
   place-items:center;
-  color:#f7dca0;
-  font-size:37px;
   transition:opacity .5s,transform .7s;
 }
 
@@ -172,12 +170,17 @@ button { font:inherit; cursor:pointer; }
 }
 
 .seal img {
-  width:82px;
-  height:82px;
+  width:150%;
+  height:150%;
   object-fit:cover;
   object-position:center;
   border-radius:50%;
+  clip-path:circle(50%);
   display:block;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
 }
   
 .flower {
