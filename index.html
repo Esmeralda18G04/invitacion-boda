@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra invitación</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --azul: #101d3a;
+      --azul-claro: #23365d;
+      --dorado: #d8b66b;
+      --dorado-claro: #f3dfa5;
+      --rojo: #8e172b;
+      --morado: #80609d;
+      --crema: #fff9ed;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at center, #34456b 0%, #182541 48%, #080f20 100%);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--crema);
+    }
+
+    /* Fondo decorativo */
+
+    .background-decoration {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, #d8b66b12 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 75%, #d8b66b18 0 2px, transparent 3px);
+      background-size: 75px 75px, 95px 95px;
+    }
+
+    .scene {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+      position: relative;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 35px;
+      animation: appear 1.5s ease both;
+    }
+
+    .heading .small {
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: var(--dorado-claro);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .heading h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(35px, 7vw, 55px);
+      font-weight: 400;
+      color: var(--dorado-claro);
+      text-shadow: 0 3px 15px #0008;
+    }
+
+    .envelope-area {
+      position: relative;
+      width: min(88vw, 510px);
+      height: 340px;
+      perspective: 1200px;
+      filter: drop-shadow(0 22px 30px #0008);
+    }
+
+    /* Base del sobre */
+
+    .envelope {
+      position: absolute;
+      inset: 35px 0 0;
+      height: 285px;
+      background:
+        linear-gradient(135deg, #263b66, #111d3b 55%, #293d68);
+      border: 1px solid var(--dorado);
+      border-radius: 5px;
+      overflow: visible;
+      box-shadow:
+        inset 0 0 25px #0005,
+        0 0 0 5px #d8b66b12,
+        0 0 0 7px #d8b66b35;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid #d8b66b99;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .envelope::after {
+      content: "✦";
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--dorado-claro);
+      font-size: 17px;
+      z-index: 6;
+    }
+
+    /* Solapa superior */
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 175px;
+      background: linear-gradient(145deg, #314879, #172849 80%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1.2s ease, z-index 0s 0.6s;
+      z-index: 8;
+      border-top: 2px solid var(--dorado);
+      filter: drop-shadow(0 3px 2px #0005);
+    }
+
+    .flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d8b66b25, transparent 55%);
+    }
+
+    /* Interior del sobre */
+
+    .inside {
+      position: absolute;
+      inset: 12px;
+      background: linear-gradient(145deg, #f9efd9, #e8d6b4);
+      z-index: 1;
+      border: 1px solid #c6a15a;
+    }
+
+    .inside::after {
+      content: "❧";
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 35px;
+      color: #aa8748;
+    }
+
+    /* Pliegues frontales */
+
+    .front {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(145deg, transparent 49.5%, #d8b66b45 50%, transparent 50.6%),
+        linear-gradient(215deg, transparent 49.5%, #d8b66b45 50%, transparent 50.6%),
+        linear-gradient(to top, #0c1832, #20345a);
+      clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+      z-index: 4;
+      border-radius: 4px;
+    }
+
+    .front::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 75%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+      transform: translateX(-50%);
+    }
+
+    /* Bordes decorativos */
+
+    .corner {
+      position: absolute;
+      z-index: 6;
+      color: var(--dorado);
+      font-size: 32px;
+      line-height: 1;
+      text-shadow: 0 2px 5px #0008;
+    }
+
+    .top-left { top: 13px; left: 16px; }
+    .top-right { top: 13px; right: 16px; }
+    .bottom-left { bottom: 13px; left: 16px; }
+    .bottom-right { bottom: 13px; right: 16px; }
+
+    .ornament {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 84%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d8b66b88, transparent);
+      z-index: 6;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Flores decorativas */
+
+    .flower {
+      position: absolute;
+      z-index: 7;
+      font-size: 35px;
+      filter: drop-shadow(0 3px 4px #0008);
+      user-select: none;
+    }
+
+    .flower.one { left: -17px; bottom: 5px; }
+    .flower.two { right: -17px; bottom: 5px; }
+    .flower.three { left: 8px; top: 25px; font-size: 24px; }
+    .flower.four { right: 8px; top: 25px; font-size: 24px; }
+
+    /* Sello */
+
+    .seal {
+      position: absolute;
+      width: 91px;
+      height: 91px;
+      top: 105px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #bd4550, #861529 65%, #590b1a);
+      border: 3px solid #d9ad65;
+      box-shadow:
+        0 4px 12px #0009,
+        inset 0 0 0 3px #a75a48,
+        inset 0 0 0 6px #6d1425;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f1d59a;
+      font-size: 40px;
+      transition: opacity .4s ease, transform .7s ease;
+    }
+
+    .seal::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px dashed #e2c47f;
+      border-radius: 50%;
+    }
+
+    /* Tarjeta interior */
+
+    .invitation-card {
+      position: absolute;
+      z-index: 3;
+      width: 78%;
+      height: 270px;
+      top: 15px;
+      left: 11%;
+      background: linear-gradient(145deg, #fffdf6, #f2e7d1);
+      color: #26314c;
+      border: 2px solid #c6a15a;
+      outline: 1px solid #c6a15a;
+      outline-offset: 5px;
+      text-align: center;
+      padding: 32px 15px;
+      opacity: 0;
+      transform: translateY(55px);
+      transition: transform 1.2s .4s ease, opacity .8s .4s ease;
+      box-shadow: 0 5px 20px #0004;
+    }
+
+    .invitation-card .crown {
+      font-size: 24px;
+      color: #b38b42;
+      margin-bottom: 8px;
+    }
+
+    .invitation-card .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #9b7842;
+    }
+
+    .invitation-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(29px, 6vw, 42px);
+      font-weight: 400;
+      color: #17294b;
+      margin: 12px 0;
+    }
+
+    .invitation-card p {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .invitation-card .rose {
+      color: #a3263c;
+      font-size: 22px;
+      margin-top: 12px;
+    }
+
+    /* Instrucción */
+
+    .instruction {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--dorado-claro);
+      font-size: 17px;
+      letter-spacing: 2px;
+      animation: pulse 2s infinite;
+      transition: opacity .4s ease;
+    }
+
+    .open-button {
+      border: none;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      padding: 12px 20px;
+    }
+
+    .open-button:hover {
+      color: white;
+    }
+
+    .open-button span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    /* Estado abierto */
+
+    .scene.opened .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .scene.opened .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(.3) rotate(25deg);
+      pointer-events: none;
+    }
+
+    .scene.opened .invitation-card {
+      opacity: 1;
+      transform: translateY(-105px);
+      z-index: 9;
+    }
+
+    .scene.opened .instruction {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scene.opened .flower {
+      opacity: .85;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .65; }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .heading { margin-bottom: 25px; }
+      .envelope-area { height: 300px; }
+      .envelope { height: 250px; }
+      .flap { height: 150px; }
+      .seal { top: 87px; width: 78px; height: 78px; font-size: 34px; }
+      .invitation-card { height: 235px; padding: 25px 10px; }
+      .scene.opened .invitation-card { transform: translateY(-90px); }
+      .flower { font-size: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-decoration"></div>
+
+  <main class="scene" id="scene">
+
+    <header class="heading">
+      <p class="small">Una historia, dos destinos</p>
+      <h1>Una invitación especial</h1>
+    </header>
+
+    <div class="envelope-area">
+
+      <div class="envelope">
+
+        <div class="inside"></div>
+
+        <div class="invitation-card">
+          <div class="crown">✧ ♛ ✧</div>
+          <p class="eyebrow">Con amor y mucha ilusión</p>
+          <h2>Nuestra historia</h2>
+          <p>Dos corazones, dos mundos<br>y un destino para siempre.</p>
+          <div class="rose">❦ ♥ ❦</div>
+        </div>
+
+        <div class="flap"></div>
+
+        <div class="front"></div>
+
+        <div class="ornament"></div>
+
+        <span class="corner top-left">❧</span>
+        <span class="corner top-right">❧</span>
+        <span class="corner bottom-left">❧</span>
+        <span class="corner bottom-right">❧</span>
+
+        <span class="flower one">🌹</span>
+        <span class="flower two">🪻</span>
+        <span class="flower three">✿</span>
+        <span class="flower four">🌻</span>
+
+        <div class="seal">🌹</div>
+
+      </div>
+    </div>
+
+    <div class="instruction">
+      <button class="open-button" id="openButton">
+        <span>✧</span>
+        Abrir aquí
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const openButton = document.getElementById("openButton");
+
+    openButton.addEventListener("click", function () {
+      scene.classList.add("opened");
+    });
+  </script>
+
+</body>
+</html>
