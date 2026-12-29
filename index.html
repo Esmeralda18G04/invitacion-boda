@@ -538,6 +538,69 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
   .section {padding:60px 20px}
   .photo-placeholder {height:260px}
 }
+
+  /* FLORES Y PETALOS FLOTANTES */
+
+.cover {
+  position:relative;
+}
+
+.falling-flowers {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+
+.cover-title,
+.envelope-area,
+.open-button {
+  position:relative;
+  z-index:2;
+}
+
+.falling-flower {
+  position:absolute;
+  top:-40px;
+  opacity:0;
+  animation:fallingFlowers linear infinite;
+  filter:drop-shadow(0 0 5px #ffffff30);
+  user-select:none;
+}
+
+@keyframes fallingFlowers {
+  0% {
+    transform:translate3d(0,-5vh,0) rotate(0deg);
+    opacity:0;
+  }
+
+  10% {
+    opacity:.85;
+  }
+
+  50% {
+    transform:translate3d(35px,50vh,0) rotate(180deg);
+    opacity:.8;
+  }
+
+  90% {
+    opacity:.7;
+  }
+
+  100% {
+    transform:translate3d(-25px,110vh,0) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .falling-flower {
+    animation:none;
+    display:none;
+  }
+}
+  
 </style>
 </head>
 
@@ -547,6 +610,42 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
 
 <header class="cover" id="cover">
 
+  <!-- FLORES FLOTANTES DEL FONDO -->
+
+<div class="falling-flowers" aria-hidden="true">
+
+  <span class="falling-flower"
+    style="left:5%;font-size:19px;color:#b99acb;animation-duration:23s;animation-delay:0s">✿</span>
+
+  <span class="falling-flower"
+    style="left:15%;font-size:13px;color:#e9b5c6;animation-duration:27s;animation-delay:4s">❀</span>
+
+  <span class="falling-flower"
+    style="left:25%;font-size:17px;color:#d8b66b;animation-duration:25s;animation-delay:8s">✧</span>
+
+  <span class="falling-flower"
+    style="left:37%;font-size:20px;color:#a88ac1;animation-duration:29s;animation-delay:2s">✿</span>
+
+  <span class="falling-flower"
+    style="left:48%;font-size:13px;color:#e7b5c5;animation-duration:24s;animation-delay:11s">❀</span>
+
+  <span class="falling-flower"
+    style="left:58%;font-size:18px;color:#d8b66b;animation-duration:28s;animation-delay:6s">✧</span>
+
+  <span class="falling-flower"
+    style="left:69%;font-size:21px;color:#b99acb;animation-duration:26s;animation-delay:1s">✿</span>
+
+  <span class="falling-flower"
+    style="left:78%;font-size:14px;color:#e9b5c6;animation-duration:30s;animation-delay:9s">❀</span>
+
+  <span class="falling-flower"
+    style="left:89%;font-size:18px;color:#d8b66b;animation-duration:24s;animation-delay:13s">✧</span>
+
+  <span class="falling-flower"
+    style="left:95%;font-size:17px;color:#a88ac1;animation-duration:27s;animation-delay:5s">✿</span>
+
+</div>
+  
   <div class="cover-title">
     <small>Una historia, dos destinos</small>
     <h1 class="script">Una invitación especial</h1>
