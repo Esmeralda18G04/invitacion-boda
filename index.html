@@ -290,13 +290,15 @@ button { font:inherit; cursor:pointer; }
   margin:30px auto;
   border:1px solid var(--gold);
   outline:5px solid #b997551c;
-  background:linear-gradient(145deg,#f2e8d6,#e8d9c2);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  color:#937c60;
+  overflow:hidden;
+}
+
+.photo-placeholder img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 
 .photo-placeholder span {font-size:45px}
@@ -685,9 +687,8 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
     <p class="eyebrow">Una historia escrita por el destino</p>
 
     <div class="photo-placeholder">
-      <span>♡</span>
-      <p>ESPACIO PARA NUESTRA FOTOGRAFÍA</p>
-    </div>
+  <img src="Pareja.png" alt="Nuestra fotografía">
+</div>
 
     <h1 class="script section-title">
       Nuestros nombres
