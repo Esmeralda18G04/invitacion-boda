@@ -568,6 +568,35 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
   color:var(--wine);
 }
 
+  /* DIVISOR DECORATIVO DE LA BODA */
+
+.wedding-divider {
+  width:100%;
+  max-width:650px;
+  margin:25px auto 15px;
+  text-align:center;
+}
+
+.wedding-divider img {
+  width:100%;
+  height:auto;
+  max-height:180px;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+}
+
+@media(max-width:520px) {
+  .wedding-divider {
+    width:110%;
+    margin:20px -5% 12px;
+  }
+
+  .wedding-divider img {
+    max-height:125px;
+  }
+}
+
 @media(max-width:520px) {
   .dress-columns {
     grid-template-columns:1fr;
@@ -739,9 +768,11 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
   <h1>Geraldine Banquez Mozo</h1>
 </div>
 
-    <div class="divider">✧ ❦ ✧</div>
+    <div class="wedding-divider">
+  <img src="Divisor%20dorado.png" alt="Adorno dorado inspirado en Naruto y Hinata">
+</div>
 
-    <h2 class="section-title">¡Nos casamos!</h2>
+<h2 class="section-title">¡Nos casamos!</h2>
 
     <p class="description">
       Hay historias que parecen escritas por el destino
