@@ -364,6 +364,26 @@ button { font:inherit; cursor:pointer; }
   box-shadow:0 8px 25px #8e71401a;
 }
 
+  /* IMAGEN DEL CALENDARIO */
+
+.date-card {
+  margin:30px auto;
+  padding:15px;
+  max-width:550px;
+  border:1px solid var(--gold);
+  background:#fffdf8;
+  box-shadow:0 8px 25px #8e71401a;
+}
+
+.calendar-image {
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  margin:auto;
+  object-fit:contain;
+}
+
 .date-number {
   font-size:clamp(38px,8vw,60px);
   color:var(--wine);
@@ -791,14 +811,13 @@ footer p {font-size:18px;margin:15px auto;max-width:500px}
     <p class="eyebrow">Reserva esta fecha</p>
     <h2 class="script section-title">Nuestro gran día</h2>
 
-    <div class="date-card">
-      <p class="eyebrow">Noviembre</p>
-      <div class="date-number">20</div>
-      <p class="date-details">SÁBADO · 2027</p>
-      <div class="divider">✧ ❦ ✧</div>
-      <p style="font-size:21px">Hora: Por confirmar</p>
-    </div>
-
+<div class="date-card">
+  <img
+    src="Calendario.png"
+    alt="Calendario de nuestra boda"
+    class="calendar-image">
+</div>
+    
     <h2 class="script section-title">El lugar de nuestros sueños</h2>
     <p class="description">
       Muy pronto compartiremos contigo el lugar
